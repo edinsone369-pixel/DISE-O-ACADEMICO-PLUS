@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISEÑO ACADEMICO PLUS</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diseño Académico Plus</title>
+
+<style>
+body{margin:0;background:#8292da;font-family:Arial,sans-serif;}
+header{background:#14b1a4;color:rgb(224, 224, 224);text-align:center;padding:50px 20px;}
+header img{width:130px;margin-bottom:15px;}
+.section{max-width:1000px;margin:auto;padding:45px 20px;}
+h2{color:#000000;}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;}
+.card{background:rgb(48, 124, 86);padding:25px;border-radius:14px;box-shadow:0 5px 14px rgba(0,0,0,0.12);cursor:pointer;text-align:center;transition:.3s;}
+.card:hover{transform:scale(1.06);box-shadow:0 8px 18px rgba(198, 198, 218, 0.18);}
+#examples{display:none;}
+.examples-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;}
+.example-box{background:white;padding:15px;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,0.12);}
+.example-box img{width:100%;height:200px;object-fit:cover;border-radius:10px;cursor:pointer;}
+.back-btn,.btn{background:#1e3a8a;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block;margin-bottom:20px;}
+footer{background:#1e3a8a;color:white;text-align:center;padding:25px;margin-top:40px;}
+
+/* MODAL (IMAGEN GRANDE) */
+#modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    padding-top: 70px;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(121, 108, 98, 0.8);
+}
+
+#modal img {
+    display: block;
+    margin: auto;
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 10px;
+}
+
+#modal span {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: rgb(0, 0, 0);
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <!-- CUANDO TENGAS EL LOGO SOLO CAMBIAS LA RUTA -->
+    <img src="LOGOOOOO.png" alt="Logo">
+    <h1>Diseño Académico Plus</h1>
+    <p>"Tu conocimiento merece un diseño profesional"</p>
+</header>
+
+<section class="section" id="services-section">
+<h2>Servicios</h2>
+
+<div class="services">
+<div class="card" onclick="openExamples('Infografías')"><h3>Infografías</h3></div>
+<div class="card" onclick="openExamples('Portadas')"><h3>Portadas y Hojas de Presentación</h3></div>
+<div class="card" onclick="openExamples('Presentaciones')"><h3>Presentaciones</h3></div>
+<div class="card" onclick="openExamples('Videos')"><h3>Edición de Video</h3></div>
+<div class="card" onclick="openExamples('Carnés')"><h3>Carnés y Certificados</h3></div>
+<div class="card" onclick="openExamples('Trabajos')"><h3>Trabajos Completos</h3></div>
+</div>
+</section>
+
+<!-- SECCIÓN DE EJEMPLOS -->
+<section class="section" id="examples">
+<a class="back-btn" onclick="goBack()">inicio</a>
+
+<h2 id="examples-title"></h2>
+
+<div class="examples-grid" id="examples-content"></div>
+</section>
+
+<!-- MODAL PARA IMAGEN -->
+<div id="modal">
+    <span onclick="closeModal()">&times;</span>
+    <img id="modal-img">
+</div>
+
+<!-- INFORMACIÓN GENERAL -->
+<section class="section">
+<h2>¿Quiénes Somos?</h2>
+<p style="font-size:17px; line-height:1.6; text-align:justify;">
+Diseño Académico Plus nace con la convicción de que el conocimiento merece ser presentado con excelencia. 
+Somos una empresa especializada en diseño académico y visual, enfocada en transformar ideas, investigaciones, 
+tareas, proyectos y presentaciones en piezas profesionales, limpias y estéticamente impactantes. Creemos que un 
+buen diseño no es un lujo, sino una herramienta poderosa que aumenta la comprensión, mejora la comunicación y 
+transmite credibilidad.
+
+Nuestra labor no se limita a “hacer un diseño”. En cada trabajo aplicamos una visión estratégica que combina 
+creatividad, orden, estética minimalista y tecnología de vanguardia. Entendemos que cada cliente tiene una 
+historia, una meta y un propósito; por eso trabajamos con dedicación, detalle y empatía, cuidando cada elemento 
+visual para lograr resultados excepcionales.
+
+En Diseño Académico Plus realizamos infografías modernas, portadas y hojas de presentación elegantes, diapositivas 
+profesionales, carnés personalizados, certificados, resúmenes, informes y trabajos completos. Cada entrega está 
+guiada por un principio: que tu proyecto destaque y que te sientas orgulloso de presentarlo.
+
+Nos caracteriza la responsabilidad, la puntualidad, la comunicación constante y el compromiso con la calidad. 
+Utilizamos herramientas de diseño avanzadas, técnicas actualizadas y un estilo visual coherente, limpio y moderno. 
+Nuestra misión es acompañarte a lograr presentaciones que resalten tu esfuerzo, tu dedicación y tu talento académico 
+o profesional.
+
+Sabemos que muchos estudiantes trabajan bajo presión, con tiempos limitados o con altos niveles de exigencia. Por 
+eso estamos aquí: para brindarte un servicio confiable, accesible y de alta calidad que facilite tu proceso y 
+eleve el impacto de tu contenido.
+
+Más que una empresa, somos tu aliado visual. Nuestro objetivo es que cada documento, cada imagen, cada portada y 
+cada presentación no solo se vea bien, sino que comunique, inspire y deje una impresión duradera.
+
+Aquí, tu conocimiento encuentra diseño. Aquí, tus ideas se convierten en resultados profesionales. Aquí, tu 
+proyecto toma vida.
+
+<section class="section">
+<h2>visión</h2>
+<p style="font-size:17px; line-height:1.6; text-align:justify;">
+
+Ser reconocidos como la empresa líder en diseño académico y visual en la región, destacándonos por nuestra 
+calidad, innovación, responsabilidad y excelencia en cada proyecto. Aspiramos a convertirnos en el principal 
+aliado de estudiantes, docentes y profesionales, ofreciendo soluciones creativas que transformen la manera en 
+que se comunica el conocimiento. Nuestra visión es expandir nuestros servicios, consolidarnos digitalmente y 
+seguir creciendo como una marca confiable, moderna y comprometida con el progreso académico y personal de cada 
+cliente.
+
+</p>
+</section>
+
+<section class="section">
+<h2>Contacto</h2>
+
+
+<style>
+    /*AQUI ESTAN TUS ESTILOS ACTUALES*/ 
+
+    /*---ANIMACION DE PULSO---*/ 
+    .pulse {
+animation: pulse 1.8s infinite;
+    }
+@keyframes pulse {
+0% { transform: scale(1); }
+50% {transform: scale(1.06);}
+100% {transform: scale(1)}
+
+}
+/*RESPLANDOR ELEGANTE AL PASAR EL CURSO*/ 
+
+.btn {
+transition:0.35s ease;
+}
+.btn:hover {
+box-shadow: 0 0 12px rgba(30, 58, 138, 0,65);
+transform: scale(1.05);
+
+}
+
+
+</style>
+ 
+<a class="btn pulse" 
+href= mailto:edinsone369@gmail.com
+
+target="_blank">  escribir por correo</a>
+</section>  
+
+<a class="btn pulse"
+href="https://wa.me/573136323774"
+target="_blank"> escribir por WhatsApp</a>
+</section>
+
+
+
+<footer>
+<p>Diseño Académico Plus - Sincelejo, Sucre</p>
+</footer>
+
+<script>
+// ---------------------
+// LISTA DE IMÁGENES (CAMBIA SOLO LOS NOMBRES AQUÍ)
+// ---------------------
+const ejemplos = {
+    "Infografías  ": [
+        "INFOFRAFIA SITIO WED.jpg",
+        "Infografia Marketing de Contenidos.jpg",
+        "Infografía Trabajo en Equipo Ilustrada Azul.jpg"
+    ],
+
+    "Portadas pulse ": [
+        "portada1.jpg",
+        "portada2.jpg",
+        "portada3.jpg"
+    ],
+
+    "Presentaciones": [
+        "presentacion1.jpg",
+        "presentacion2.jpg",
+        "presentacion3.jpg"
+    ],
+
+    "Videos": [
+        "video1.jpg",
+        "video2.jpg",
+        "video3.jpg"
+    ],
+
+    "Carnés": [
+        "carnet1.jpg",
+        "carnet2.jpg",
+        "carnet3.jpg"
+    ],
+
+    "Trabajos": [
+        "trabajo1.jpg",
+        "trabajo2.jpg",
+        "trabajo3.jpg"
+    ]
+};
+
+// ABRIR EJEMPLOS
+function openExamples(servicio){
+    document.getElementById("services-section").style.display="none";
+    document.getElementById("examples").style.display="block";
+    document.getElementById("examples-title").innerText="Ejemplos de " + servicio;
+
+    const cont=document.getElementById("examples-content");
+    cont.innerHTML="";
+
+    ejemplos[servicio].forEach(img=>{
+        cont.innerHTML+=`
+        <div class="example-box">
+            <img src="${img}" onclick="openModal('${img}')">
+        </div>`;
+    });
+}
+
+// VOLVER
+function goBack(){
+    document.getElementById("examples").style.display="none";
+    document.getElementById("services-section").style.display="block";
+}
+
+// ---------------------
+// MODAL (IMAGEN AMPLIADA)
+// ---------------------
+function openModal(img){
+    document.getElementById("modal-img").src = img;
+    document.getElementById("modal").style.display = "block";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
